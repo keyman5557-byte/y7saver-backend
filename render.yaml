@@ -1,0 +1,13 @@
+# Конфигурация для автоматического деплоя на Render
+services:
+  - type: web
+    name: y7saver-api
+    env: python
+    region: frankfurt  # Ближайший регион к России
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: hypercorn app:app --bind 0.0.0.0:$PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.7
+
